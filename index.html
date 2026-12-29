@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyRidge Paramotor School (Demo)</title>
+<style>
+:root{color-scheme:light;--bg:#eef5fa;--card:#fff;--ink:#10283f;--blue:#1565a8;--sun:#ffb81c;--line:#c5d8e6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1c2b;--card:#142a3f;--ink:#e8f1f8;--blue:#7cc0f5;--line:#2a4560}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Trebuchet MS",Verdana,sans-serif}
+section,nav,footer{padding:24px max(20px,calc(50% - 480px))}
+nav{display:flex;flex-wrap:wrap;gap:16px;background:var(--card)}
+nav strong{margin-right:auto}
+a{color:var(--blue)}
+.hero{background:#10558f;color:#fff;padding-top:80px;padding-bottom:110px;clip-path:polygon(0 0,100% 0,100% 85%,0 100%)}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.1;margin:0 0 16px;max-width:14ch}
+.btn{display:inline-block;background:var(--sun);color:#10283f;border:0;border-radius:6px;padding:12px 22px;font:bold 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:bold;font-size:1.15rem}
+form{display:grid;gap:12px;max-width:420px}
+input,select{width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+footer{font-size:.9rem}
+</style>
+</head>
+<body>
+<nav><strong>SkyRidge</strong><a href="#courses">Courses</a><a href="#book">Book</a></nav>
+<section class="hero">
+  <h1>Learn to fly a paramotor</h1>
+  <p>Step-by-step training for beginners, from ground handling to your first solo flight.</p>
+  <a class="btn" href="#book">Book a taster day</a>
+</section>
+<section id="courses">
+  <h2>Courses</h2>
+  <details open><summary>Taster day</summary><p>Meet the wing, practise on the ground and see if flying is for you.</p></details>
+  <details><summary>Beginner course</summary><p>Theory, ground handling and supervised first flights.</p></details>
+  <details><summary>Paraglider to paramotor</summary><p>For pilots adding powered flight to their skills.</p></details>
+</section>
+<section id="book">
+  <h2>Request a booking</h2>
+  <form id="f">
+    <label>Name <input name="name" required></label>
+    <label>Email <input type="email" required></label>
+    <label>Course <select name="course"><option>Taster day</option><option>Beginner course</option><option>Paraglider to paramotor</option></select></label>
+    <button class="btn">Send request</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+<footer>Demo project by Mahe Technologies. SkyRidge is a fictional business.</footer>
+<script>
+const form = document.getElementById('f');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  document.getElementById('msg').textContent =
+    `Thanks, ${d.get('name')}. This is a demo, so your ${d.get('course')} request was not sent.`;
+  form.reset();
+});
+</script>
+</body>
+</html>
